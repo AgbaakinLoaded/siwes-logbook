@@ -1,0 +1,10 @@
+{% extends "logbook/base.html" %}
+{% block content %}
+<h2>Comment on Log ({{ log.student.username }}, {{ log.entry_date }})</h2>
+<p>{{ log.description }}</p>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit Comment</button>
+</form>
+{% endblock %}
